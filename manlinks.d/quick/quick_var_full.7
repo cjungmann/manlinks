@@ -1,0 +1,26 @@
+.TH quick_var_full.7
+.B quick_var_full
+\- How to respond to a /var directory full message
+.SH DESCRIPTION
+.PP
+This has happened a few too many times.  The solution is relatively
+easy.  Keep in mind that I may amend this guide if I learn of better
+or additional ways to remedy a too-full /var directory.
+.SS /var/cache/apt/archives
+.PP
+This has been my biggest problem, and the best solution seems to be
+to call:
+.PP
+.EX
+sudo apt clean
+.EE
+.PP
+In previous adventures cleaning out the /var directory, I spent
+loads of time tracking down and eliminating specific archives,
+copy-pasting archive names for deletion.  The just-shared command
+seems to do it quickly and completely.
+.PP
+Update this file if
+.I sudo apt clean
+stops working or is inadequate.
+
