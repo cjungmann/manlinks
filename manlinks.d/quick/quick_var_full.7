@@ -3,24 +3,70 @@
 \- How to respond to a /var directory full message
 .SH DESCRIPTION
 .PP
+There have been occasions where my Linux workstation flashes a
+warning that my
+.B /var
+directory is dangerously full.
 This has happened a few too many times.  The solution is relatively
 easy.  Keep in mind that I may amend this guide if I learn of better
-or additional ways to remedy a too-full /var directory.
+or additional ways to remedy a too-full
+.B /var
+directory.
 .SS /var/cache/apt/archives
 .PP
 This has been my biggest problem, and the best solution seems to be
 to call:
 .PP
+.RS 4
 .EX
 sudo apt clean
 .EE
+.RE
+.SS /var/lib/snapd/snaps
 .PP
-In previous adventures cleaning out the /var directory, I spent
-loads of time tracking down and eliminating specific archives,
-copy-pasting archive names for deletion.  The just-shared command
-seems to do it quickly and completely.
+This can be another fruitful place to find deletable files.
 .PP
-Update this file if
-.I sudo apt clean
-stops working or is inadequate.
+Identify running snaps with:
+.PP
+.RS 4
+.EX
+snap list --all
+.EE
+.RE
+.PP
+You can delete any snaps whose
+.B Notes
+column says
+.IR disabled ,
+though it is risky to delete all backups of critical systems.
+If necessary, you can remove disabled snaps with:
+.PP
+.RS 4
+.EX
+sudo snap remove <snap-name> --revision=<tevision number>
+.EE
+.RE
+.PP
+However, snap administration provides a method for automatic
+clean up which might make manual clean up unnecessary.  Issue the
+following command:
+.PP
+.RS 4
+.EX
+sudo snap set system refresh.retain=2
+.EE
+.RE
+.PP
+This automatically removes all but the latest version and one
+previous version for backup.
+.PP
+If, after setting up snap to use
+.BR refresh-retain=2 ,
+cleaning up with
+.B sudo apt clean
+is not rigorous enough, you may want to revert to manual snap
+deletion.  However, it may be useful to find out other methods to
+clean
+.B /var
+before you delete a snap that might save you in an emergency.
 
