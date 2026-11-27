@@ -28,6 +28,16 @@ This service is sometimes compromised, according to printer error
 messages.  A reset may fix the problem:
 .IP
 .B sudo systemctl restart cups-browsed
+.TP
+.B Restart a DHCP server
+After changes to
+.BR dhcpd.conf ,
+for example, setting a hard-coded IP address for a given MAC address:
+.RS 4
+.PP
+.EX
+sudo systemctl [status|stop|start|restart] isc-dhcp-server
+.EE
 
 
 
